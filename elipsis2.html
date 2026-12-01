@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Science Grammar Practice – Ellipsis & Substitution</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f8;
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+    color:#2c3e50;
+}
+
+.task{
+    background:white;
+    padding:20px;
+    margin-bottom:25px;
+    border-radius:10px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+h2{
+    color:#2563eb;
+    margin-top:0;
+}
+
+.question{
+    background:#eef6ff;
+    padding:12px;
+    border-radius:8px;
+    margin-bottom:15px;
+}
+
+.clue{
+    color:#666;
+    font-style:italic;
+    margin:6px 0;
+}
+
+input{
+    width:280px;
+    padding:8px;
+    margin-top:8px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:16px;
+}
+
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:10px 16px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:15px;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.result{
+    margin-top:15px;
+    font-size:18px;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<h1>Science Grammar Practice</h1>
+
+<!-- TASK 1 -->
+
+<div class="task">
+
+<h2>Task 1 – Ellipsis</h2>
+
+<p>Complete the responses. The words in brackets can be omitted.</p>
+
+<div class="question">
+1. Have you started researching climate change?<br>
+<div class="clue">(researching climate change)</div>
+I was intending <input id="e1">
+</div>
+
+<div class="question">
+2. Do you want to become an astrophysicist?<br>
+<div class="clue">(become an astrophysicist)</div>
+I'd love <input id="e2">
+</div>
+
+<div class="question">
+3. I enjoy reading about space exploration, and my friend does<br>
+<div class="clue">(enjoy reading about space exploration)</div>
+<input id="e3">
+</div>
+
+<div class="question">
+4. Will scientists continue studying black holes?<br>
+<div class="clue">(continue studying black holes)</div>
+I hope <input id="e4">
+</div>
+
+<button onclick="checkEllipsis()">Check Task 1</button>
+
+<div id="result1" class="result"></div>
+
+</div>
+
+<!-- TASK 2 -->
+
+<div class="task">
+
+<h2>Task 2 – Substitution</h2>
+
+<p>Complete the responses using the words in brackets.</p>
+
+<div class="question">
+1. Will scientists land humans on Mars? (think ✓)<br>
+<input id="s1">
+</div>
+
+<div class="question">
+2. Does this experiment prove the theory? (appear ✗)<br>
+<input id="s2">
+</div>
+
+<div class="question">
+3. Have researchers made a major breakthrough? (believe ✓)<br>
+<input id="s3">
+</div>
+
+<div class="question">
+4. Will this invention solve the problem? (be afraid ✗)<br>
+<input id="s4">
+</div>
+
+<div class="question">
+5. Is all of the data completely accurate? (suspect ✗)<br>
+<input id="s5">
+</div>
+
+<div class="question">
+6. Is artificial intelligence changing science? (seem ✓)<br>
+<input id="s6">
+</div>
+
+<button onclick="checkSubstitution()">Check Task 2</button>
+
+<div id="result2" class="result"></div>
+
+</div>
+
+<script>
+
+function checkEllipsis(){
+
+    const answers = [
+        "to",
+        "to",
+        "too",
+        "to"
+    ];
+
+    const student = [
+        document.getElementById("e1").value.trim().toLowerCase(),
+        document.getElementById("e2").value.trim().toLowerCase(),
+        document.getElementById("e3").value.trim().toLowerCase(),
+        document.getElementById("e4").value.trim().toLowerCase()
+    ];
+
+    let score = 0;
+
+    for(let i = 0; i < answers.length; i++){
+        if(student[i] === answers[i]){
+            score++;
+        }
+    }
+
+    document.getElementById("result1").innerHTML =
+    `You got ${score}/4 correct.`;
+}
+
+function checkSubstitution(){
+
+    const answers = [
+        "i think so",
+        "it doesn't appear so",
+        "i believe so",
+        "i'm afraid not",
+        "i suspect not",
+        "it seems so"
+    ];
+
+    const student = [
+        document.getElementById("s1").value.trim().toLowerCase(),
+        document.getElementById("s2").value.trim().toLowerCase(),
+        document.getElementById("s3").value.trim().toLowerCase(),
+        document.getElementById("s4").value.trim().toLowerCase(),
+        document.getElementById("s5").value.trim().toLowerCase(),
+        document.getElementById("s6").value.trim().toLowerCase()
+    ];
+
+    let score = 0;
+
+    for(let i = 0; i < answers.length; i++){
+        if(student[i] === answers[i]){
+            score++;
+        }
+    }
+
+    document.getElementById("result2").innerHTML =
+    `You got ${score}/6 correct.`;
+}
+
+</script>
+
+</body>
+</html>
