@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Passive Structures Challenge</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#fff4d6,#ffd39b);
+    color:#4d3200;
+    max-width:1100px;
+    margin:auto;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+    color:#c76b00;
+}
+
+.game{
+    background:white;
+    padding:20px;
+    margin-bottom:25px;
+    border-radius:15px;
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+
+.question{
+    margin-bottom:20px;
+    padding:15px;
+    background:#fff8ee;
+    border-left:5px solid #ff9900;
+    border-radius:10px;
+}
+
+select{
+    padding:8px;
+    border:2px solid #ffcc80;
+    border-radius:8px;
+    margin:5px;
+}
+
+button{
+    background:#ff9900;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#e67e00;
+}
+
+.correct{
+    background:#dff0d8 !important;
+    border-color:green !important;
+}
+
+.wrong{
+    background:#ffe3e3 !important;
+    border-color:red !important;
+}
+
+.score{
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+    margin-top:20px;
+    color:#c76b00;
+}
+
+.word-bank{
+    text-align:center;
+    background:#fff0d0;
+    padding:12px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+</style>
+</head>
+<body>
+
+<h1>🏆 Advanced Passive Structures Challenge</h1>
+
+<div class="word-bank">
+<strong>Remember:</strong><br>
+It is said that • He is believed to • It was reported that • He was seen • The project is expected to • Have been + past participle
+</div>
+
+<!-- GAME 1 -->
+
+<div class="game">
+
+<h2>🎮 Game 1: Complete the Passive Structure</h2>
+
+<div class="question">
+1. The actor __________ to be preparing for a major Hollywood role.
+<br>
+<select id="g1">
+<option></option>
+<option>is believed</option>
+<option>believes</option>
+<option>has believing</option>
+</select>
+</div>
+
+<div class="question">
+2. The new bridge __________ to be opened before the end of the year.
+<br>
+<select id="g2">
+<option></option>
+<option>is expected</option>
+<option>expects</option>
+<option>was expecting</option>
+</select>
+</div>
+
+<div class="question">
+3. The missing documents __________ by an employee yesterday.
+<br>
+<select id="g3">
+<option></option>
+<option>were found</option>
+<option>found</option>
+<option>have finding</option>
+</select>
+</div>
+
+<div class="question">
+4. It __________ that the company will announce significant changes next month.
+<br>
+<select id="g4">
+<option></option>
+<option>is said</option>
+<option>says</option>
+<option>saids</option>
+</select>
+</div>
+
+<div class="question">
+5. The athlete __________ training in secret before the tournament.
+<br>
+<select id="g5">
+<option></option>
+<option>was seen</option>
+<option>saw</option>
+<option>is seeing</option>
+</select>
+</div>
+
+<button onclick="checkGame1()">
+Check Game 1
+</button>
+
+<div id="score1" class="score"></div>
+
+</div>
+
+<!-- GAME 2 -->
+
+<div class="game">
+
+<h2>🎮 Game 2: Change Active to Advanced Passive</h2>
+
+<div class="question">
+
+People believe that the scientist discovered a breakthrough treatment.
+
+<br><br>
+
+<select id="g6">
+<option></option>
+<option>The scientist is believed to have discovered a breakthrough treatment.</option>
+<option>The scientist believed to discover a breakthrough treatment.</option>
+<option>The scientist is believing to have discovered a breakthrough treatment.</option>
+</select>
+
+</div>
+
+<div class="question">
+
+People say that this restaurant serves the best seafood in the city.
+
+<br><br>
+
+<select id="g7">
+<option></option>
+<option>This restaurant is said serving the best seafood in the city.</option>
+<option>This restaurant is said to serve the best seafood in the city.</option>
+<option>This restaurant was saying to serve the best seafood in the city.</option>
+</select>
+
+</div>
+
+<div class="question">
+
+Experts expect that the economy will recover next year.
+
+<br><br>
+
+<select id="g8">
+<option></option>
+<option>The economy is expected recovering next year.</option>
+<option>The economy is expected to recover next year.</option>
+<option>The economy was expected recovering next year.</option>
+</select>
+
+</div>
+
+<div class="question">
+
+Witnesses reported that the suspect had left the country.
+
+<br><br>
+
+<select id="g9">
+<option></option>
+<option>The suspect was reported having left the country.</option>
+<option>The suspect was reported to have left the country.</option>
+<option>The suspect is reported leaving the country.</option>
+</select>
+
+</div>
+
+<div class="question">
+
+People think that the artist stole the idea from another designer.
+
+<br><br>
+
+<select id="g10">
+<option></option>
+<option>The artist is thought to have stolen the idea from another designer.</option>
+<option>The artist is thought stealing the idea from another designer.</option>
+<option>The artist thought to have stolen the idea from another designer.</option>
+</select>
+
+</div>
+
+<button onclick="checkGame2()">
+Check Game 2
+</button>
+
+<div id="score2" class="score"></div>
+
+</div>
+
+<script>
+
+function mark(element, correct){
+
+    element.classList.remove("correct","wrong");
+
+    if(correct){
+        element.classList.add("correct");
+    }
+    else{
+        element.classList.add("wrong");
+    }
+}
+
+/* GAME 1 */
+
+function checkGame1(){
+
+    const answers = {
+        g1:"is believed",
+        g2:"is expected",
+        g3:"were found",
+        g4:"is said",
+        g5:"was seen"
+    };
+
+    let score = 0;
+
+    for(let id in answers){
+
+        let element = document.getElementById(id);
+
+        let correct = element.value === answers[id];
+
+        mark(element, correct);
+
+        if(correct){
+            score++;
+        }
+    }
+
+    document.getElementById("score1").innerHTML =
+        `Score: ${score} / 5`;
+
+}
+
+/* GAME 2 */
+
+function checkGame2(){
+
+    const answers = {
+        g6:"The scientist is believed to have discovered a breakthrough treatment.",
+        g7:"This restaurant is said to serve the best seafood in the city.",
+        g8:"The economy is expected to recover next year.",
+        g9:"The suspect was reported to have left the country.",
+        g10:"The artist is thought to have stolen the idea from another designer."
+    };
+
+    let score = 0;
+
+    for(let id in answers){
+
+        let element = document.getElementById(id);
+
+        let correct = element.value === answers[id];
+
+        mark(element, correct);
+
+        if(correct){
+            score++;
+        }
+    }
+
+    document.getElementById("score2").innerHTML =
+        `Score: ${score} / 5`;
+
+}
+
+</script>
+
+</body>
+</html>
