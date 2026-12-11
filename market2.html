@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Environmental Vocabulary Games</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#fff6dd,#ffd59e);
+    color:#4a3100;
+    max-width:1100px;
+    margin:auto;
+    padding:20px;
+}
+
+h1,h2{
+    text-align:center;
+    color:#c96e00;
+}
+
+.game{
+    background:white;
+    padding:20px;
+    margin-bottom:25px;
+    border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,.1);
+}
+
+.row{
+    margin:12px 0;
+}
+
+select{
+    padding:8px;
+    border-radius:8px;
+    border:2px solid #ffbf66;
+    min-width:170px;
+}
+
+button{
+    background:#d98200;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:25px;
+    cursor:pointer;
+    margin-top:15px;
+}
+
+button:hover{
+    background:#f09b16;
+}
+
+.correct{
+    background:#dff6dd !important;
+    border-color:green !important;
+}
+
+.wrong{
+    background:#ffdede !important;
+    border-color:red !important;
+}
+
+.score{
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+    color:#b85f00;
+    margin-top:20px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>🌍 Environmental Vocabulary Games</h1>
+
+<!-- GAME 1 -->
+
+<div class="game">
+
+<h2>🎮 Game 1: Word Building</h2>
+
+<p>Match the person with the correct verb.</p>
+
+<div class="row">
+polluter →
+<select id="wb1">
+<option></option>
+<option>recycle</option>
+<option>pollute</option>
+<option>protect</option>
+</select>
+</div>
+
+<div class="row">
+recycler →
+<select id="wb2">
+<option></option>
+<option>recycle</option>
+<option>conserve</option>
+<option>pollute</option>
+</select>
+</div>
+
+<div class="row">
+protector →
+<select id="wb3">
+<option></option>
+<option>protect</option>
+<option>develop</option>
+<option>educate</option>
+</select>
+</div>
+
+<div class="row">
+conservationist →
+<select id="wb4">
+<option></option>
+<option>conserve</option>
+<option>pollute</option>
+<option>produce</option>
+</select>
+</div>
+
+<div class="row">
+educator →
+<select id="wb5">
+<option></option>
+<option>educate</option>
+<option>recycle</option>
+<option>protect</option>
+</select>
+</div>
+
+<div class="row">
+developer →
+<select id="wb6">
+<option></option>
+<option>develop</option>
+<option>consume</option>
+<option>conserve</option>
+</select>
+</div>
+
+<button onclick="checkGame1()">Check Game 1</button>
+
+<div id="score1" class="score"></div>
+
+</div>
+
+<!-- GAME 2 -->
+
+<div class="game">
+
+<h2>🎮 Game 2: Environmental Story</h2>
+
+<p>Choose the correct form of the word.</p>
+
+<p>
+Many environmental organisations try to raise public
+<select id="g1">
+<option></option>
+<option>aware</option>
+<option>awareness</option>
+<option>awaring</option>
+</select>
+about climate change.
+</p>
+
+<p>
+Governments are investing in renewable
+<select id="g2">
+<option></option>
+<option>energy</option>
+<option>energetic</option>
+<option>energise</option>
+</select>
+sources.
+</p>
+
+<p>
+Many countries have increased their
+<select id="g3">
+<option></option>
+<option>production</option>
+<option>produce</option>
+<option>producer</option>
+</select>
+of solar panels.
+</p>
+
+<p>
+Environmental groups encourage people to
+<select id="g4">
+<option></option>
+<option>recycle</option>
+<option>recycling</option>
+<option>recycled</option>
+</select>
+more household waste.
+</p>
+
+<p>
+Some companies are reducing plastic
+<select id="g5">
+<option></option>
+<option>consume</option>
+<option>consumption</option>
+<option>consumer</option>
+</select>
+by introducing reusable packaging.
+</p>
+
+<p>
+This helps improve environmental
+<select id="g6">
+<option></option>
+<option>protect</option>
+<option>protection</option>
+<option>protector</option>
+</select>.
+</p>
+
+<button onclick="checkGame2()">Check Game 2</button>
+
+<div id="score2" class="score"></div>
+
+</div>
+
+<script>
+
+function mark(select, correct){
+
+    select.classList.remove("correct","wrong");
+
+    select.classList.add(
+        correct ? "correct" : "wrong"
+    );
+}
+
+function checkGame1(){
+
+    let score = 0;
+
+    const answers = {
+        wb1:"pollute",
+        wb2:"recycle",
+        wb3:"protect",
+        wb4:"conserve",
+        wb5:"educate",
+        wb6:"develop"
+    };
+
+    Object.keys(answers).forEach(id => {
+
+        const el = document.getElementById(id);
+
+        const correct =
+            el.value === answers[id];
+
+        mark(el, correct);
+
+        if(correct){
+            score++;
+        }
+
+    });
+
+    document.getElementById("score1")
+        .innerHTML = `Score: ${score}/6`;
+
+}
+
+function checkGame2(){
+
+    let score = 0;
+
+    const answers = {
+        g1:"awareness",
+        g2:"energy",
+        g3:"production",
+        g4:"recycle",
+        g5:"consumption",
+        g6:"protection"
+    };
+
+    Object.keys(answers).forEach(id => {
+
+        const el = document.getElementById(id);
+
+        const correct =
+            el.value === answers[id];
+
+        mark(el, correct);
+
+        if(correct){
+            score++;
+        }
+
+    });
+
+    document.getElementById("score2")
+        .innerHTML = `Score: ${score}/6`;
+
+}
+
+</script>
+
+</body>
+</html>
